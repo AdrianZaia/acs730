@@ -1,0 +1,114 @@
+[1;32mamazon-ebs.golden: output will be in this color.[0m
+
+[1;32m==> amazon-ebs.golden: Prevalidating any provided VPC information[0m
+[1;32m==> amazon-ebs.golden: Prevalidating AMI Name: assignment2-golden-20261129-002542[0m
+[0;32m    amazon-ebs.golden: Found Image ID: ami-000d209a4fc9822c4[0m
+[1;32m==> amazon-ebs.golden: Creating temporary keypair: packer_6b0b7106-70a1-e235-7e50-fc1f8e59ebff[0m
+[1;32m==> amazon-ebs.golden: Creating temporary security group for this instance: packer_6b0b7107-ea82-5087-0510-903a94855e9e[0m
+[1;32m==> amazon-ebs.golden: Authorizing access to port 22 from [0.0.0.0/0] in the temporary security groups...[0m
+[1;32m==> amazon-ebs.golden: Launching a source AWS instance...[0m
+[0;32m    amazon-ebs.golden: Instance ID: i-016a9570c0bf1ef45[0m
+[1;32m==> amazon-ebs.golden: Waiting for instance (i-016a9570c0bf1ef45) to become ready...[0m
+[1;32m==> amazon-ebs.golden: Using SSH communicator to connect: 100.53.213.0[0m
+[1;32m==> amazon-ebs.golden: Waiting for SSH to become available...[0m
+[1;32m==> amazon-ebs.golden: Connected to SSH![0m
+[1;32m==> amazon-ebs.golden: Provisioning with shell script: /tmp/packer-shell35729927[0m
+[0;32m    amazon-ebs.golden: Amazon Linux 2023 repository                     29 MB/s |  92 MB     00:03[0m
+[0;32m    amazon-ebs.golden: Amazon Linux 2023 Kernel Livepatch repository   638 kB/s | 122 kB     00:00[0m
+[0;32m    amazon-ebs.golden: Last metadata expiration check: 0:00:01 ago on Sun Nov 29 00:28:04 2026.[0m
+[0;32m    amazon-ebs.golden: Dependencies resolved.[0m
+[0;32m    amazon-ebs.golden: ================================================================================[0m
+[0;32m    amazon-ebs.golden:  Package               Arch     Version                     Repository     Size[0m
+[0;32m    amazon-ebs.golden: ================================================================================[0m
+[0;32m    amazon-ebs.golden: Installing:[0m
+[0;32m    amazon-ebs.golden:  nginx                 x86_64   1:1.30.7-1.amzn2023.0.1     amazonlinux    34 k[0m
+[0;32m    amazon-ebs.golden: Installing dependencies:[0m
+[0;32m    amazon-ebs.golden:  generic-logos-httpd   noarch   18.0.0-12.amzn2023.0.3      amazonlinux    19 k[0m
+[0;32m    amazon-ebs.golden:  gperftools-libs       x86_64   2.9.1-1.amzn2023.0.3        amazonlinux   308 k[0m
+[0;32m    amazon-ebs.golden:  libunwind             x86_64   1.4.0-5.amzn2023.0.3        amazonlinux    66 k[0m
+[0;32m    amazon-ebs.golden:  nginx-core            x86_64   1:1.30.7-1.amzn2023.0.1     amazonlinux   713 k[0m
+[0;32m    amazon-ebs.golden:  nginx-filesystem      noarch   1:1.30.7-1.amzn2023.0.1     amazonlinux    10 k[0m
+[0;32m    amazon-ebs.golden:  nginx-mimetypes       noarch   2.1.49-3.amzn2023.0.3       amazonlinux    21 k[0m
+[0;32m    amazon-ebs.golden:[0m
+[0;32m    amazon-ebs.golden: Transaction Summary[0m
+[0;32m    amazon-ebs.golden: ================================================================================[0m
+[0;32m    amazon-ebs.golden: Install  7 Packages[0m
+[0;32m    amazon-ebs.golden:[0m
+[0;32m    amazon-ebs.golden: Total download size: 1.1 M[0m
+[0;32m    amazon-ebs.golden: Installed size: 3.8 M[0m
+[0;32m    amazon-ebs.golden: Downloading Packages:[0m
+[0;32m    amazon-ebs.golden: (1/7): libunwind-1.4.0-5.amzn2023.0.3.x86_64.rp 2.5 MB/s |  66 kB     00:00[0m
+[0;32m    amazon-ebs.golden: (2/7): generic-logos-httpd-18.0.0-12.amzn2023.0 638 kB/s |  19 kB     00:00[0m
+[0;32m    amazon-ebs.golden: (3/7): gperftools-libs-2.9.1-1.amzn2023.0.3.x86 8.5 MB/s | 308 kB     00:00[0m
+[0;32m    amazon-ebs.golden: (4/7): nginx-1.30.7-1.amzn2023.0.1.x86_64.rpm   1.3 MB/s |  34 kB     00:00[0m
+[0;32m    amazon-ebs.golden: (5/7): nginx-filesystem-1.30.7-1.amzn2023.0.1.n 412 kB/s |  10 kB     00:00[0m
+[0;32m    amazon-ebs.golden: (6/7): nginx-core-1.30.7-1.amzn2023.0.1.x86_64.  13 MB/s | 713 kB     00:00[0m
+[0;32m    amazon-ebs.golden: (7/7): nginx-mimetypes-2.1.49-3.amzn2023.0.3.no 654 kB/s |  21 kB     00:00[0m
+[0;32m    amazon-ebs.golden: --------------------------------------------------------------------------------[0m
+[0;32m    amazon-ebs.golden: Total                                           4.7 MB/s | 1.1 MB     00:00[0m
+[0;32m    amazon-ebs.golden: Running transaction check[0m
+[0;32m    amazon-ebs.golden: Transaction check succeeded.[0m
+[0;32m    amazon-ebs.golden: Running transaction test[0m
+[0;32m    amazon-ebs.golden: Transaction test succeeded.[0m
+[0;32m    amazon-ebs.golden: Running transaction[0m
+[0;32m    amazon-ebs.golden:   Preparing        :                                                        1/1[0m
+[0;32m    amazon-ebs.golden:   Running scriptlet: nginx-filesystem-1:1.30.7-1.amzn2023.0.1.noarch        1/7[0m
+[0;32m    amazon-ebs.golden:   Installing       : nginx-filesystem-1:1.30.7-1.amzn2023.0.1.noarch        1/7[0m
+[0;32m    amazon-ebs.golden:   Installing       : nginx-mimetypes-2.1.49-3.amzn2023.0.3.noarch           2/7[0m
+[0;32m    amazon-ebs.golden:   Installing       : libunwind-1.4.0-5.amzn2023.0.3.x86_64                  3/7[0m
+[0;32m    amazon-ebs.golden:   Installing       : gperftools-libs-2.9.1-1.amzn2023.0.3.x86_64            4/7[0m
+[0;32m    amazon-ebs.golden:   Installing       : nginx-core-1:1.30.7-1.amzn2023.0.1.x86_64              5/7[0m
+[0;32m    amazon-ebs.golden:   Installing       : generic-logos-httpd-18.0.0-12.amzn2023.0.3.noarch      6/7[0m
+[0;32m    amazon-ebs.golden:   Installing       : nginx-1:1.30.7-1.amzn2023.0.1.x86_64                   7/7[0m
+[0;32m    amazon-ebs.golden:   Running scriptlet: nginx-1:1.30.7-1.amzn2023.0.1.x86_64                   7/7[0m
+[0;32m    amazon-ebs.golden:   Verifying        : generic-logos-httpd-18.0.0-12.amzn2023.0.3.noarch      1/7[0m
+[0;32m    amazon-ebs.golden:   Verifying        : gperftools-libs-2.9.1-1.amzn2023.0.3.x86_64            2/7[0m
+[0;32m    amazon-ebs.golden:   Verifying        : libunwind-1.4.0-5.amzn2023.0.3.x86_64                  3/7[0m
+[0;32m    amazon-ebs.golden:   Verifying        : nginx-1:1.30.7-1.amzn2023.0.1.x86_64                   4/7[0m
+[0;32m    amazon-ebs.golden:   Verifying        : nginx-core-1:1.30.7-1.amzn2023.0.1.x86_64              5/7[0m
+[0;32m    amazon-ebs.golden:   Verifying        : nginx-filesystem-1:1.30.7-1.amzn2023.0.1.noarch        6/7[0m
+[0;32m    amazon-ebs.golden:   Verifying        : nginx-mimetypes-2.1.49-3.amzn2023.0.3.noarch           7/7[0m
+[0;32m    amazon-ebs.golden:[0m
+[0;32m    amazon-ebs.golden: Installed:[0m
+[0;32m    amazon-ebs.golden:   generic-logos-httpd-18.0.0-12.amzn2023.0.3.noarch[0m
+[0;32m    amazon-ebs.golden:   gperftools-libs-2.9.1-1.amzn2023.0.3.x86_64[0m
+[0;32m    amazon-ebs.golden:   libunwind-1.4.0-5.amzn2023.0.3.x86_64[0m
+[0;32m    amazon-ebs.golden:   nginx-1:1.30.7-1.amzn2023.0.1.x86_64[0m
+[0;32m    amazon-ebs.golden:   nginx-core-1:1.30.7-1.amzn2023.0.1.x86_64[0m
+[0;32m    amazon-ebs.golden:   nginx-filesystem-1:1.30.7-1.amzn2023.0.1.noarch[0m
+[0;32m    amazon-ebs.golden:   nginx-mimetypes-2.1.49-3.amzn2023.0.3.noarch[0m
+[0;32m    amazon-ebs.golden:[0m
+[0;32m    amazon-ebs.golden: Complete![0m
+[0;32m    amazon-ebs.golden: server_tokens off;[0m
+[0;32m    amazon-ebs.golden: <!DOCTYPE html><html><head><title>Assignment 2</title></head><body><h1>Assignment 2</h1><p>Baked into the golden AMI</p></body></html>[0m
+[1;31m==> amazon-ebs.golden: Created symlink /etc/systemd/system/multi-user.target.wants/nginx.service → /usr/lib/systemd/system/nginx.service.[0m
+[1;32m==> amazon-ebs.golden: Stopping the source instance...[0m
+[0;32m    amazon-ebs.golden: Stopping instance[0m
+[1;32m==> amazon-ebs.golden: Waiting for the instance to stop...[0m
+[1;32m==> amazon-ebs.golden: Creating AMI assignment2-golden-20261129-002542 from instance i-016a9570c0bf1ef45[0m
+[1;32m==> amazon-ebs.golden: Attaching run tags to AMI...[0m
+[0;32m    amazon-ebs.golden: AMI: ami-0a9d32cdab6f3f29e[0m
+[1;32m==> amazon-ebs.golden: Waiting for AMI to become ready...[0m
+[1;32m==> amazon-ebs.golden: Skipping Enable AMI deprecation...[0m
+[1;32m==> amazon-ebs.golden: Skipping Enable AMI deregistration protection...[0m
+[1;32m==> amazon-ebs.golden: Adding tags to AMI (ami-0a9d32cdab6f3f29e)...[0m
+[1;32m==> amazon-ebs.golden: Tagging snapshot: snap-053b635be5eca5b26[0m
+[1;32m==> amazon-ebs.golden: Creating AMI tags[0m
+[0;32m    amazon-ebs.golden: Adding tag: "Project": "assignment2"[0m
+[0;32m    amazon-ebs.golden: Adding tag: "Name": "assignment2-golden"[0m
+[1;32m==> amazon-ebs.golden: Creating snapshot tags[0m
+[0;32m    amazon-ebs.golden: Adding tag: "Name": "assignment2-golden"[0m
+[0;32m    amazon-ebs.golden: Adding tag: "Project": "assignment2"[0m
+[1;32m==> amazon-ebs.golden: Terminating the source AWS instance...[0m
+[1;32m==> amazon-ebs.golden: Cleaning up any extra volumes...[0m
+[1;32m==> amazon-ebs.golden: No volumes to clean up, skipping[0m
+[1;32m==> amazon-ebs.golden: Deleting temporary security group...[0m
+[1;32m==> amazon-ebs.golden: Deleting temporary keypair...[0m
+[1;32mBuild 'amazon-ebs.golden' finished after 5 minutes 22 seconds.[0m
+
+==> Wait completed after 5 minutes 22 seconds
+
+==> Builds finished. The artifacts of successful builds are:
+--> amazon-ebs.golden: AMIs were created:
+us-east-1: ami-0a9d32cdab6f3f29e
+
