@@ -1,0 +1,34 @@
+---
+- name: Install web server
+  ansible.builtin.dnf:
+    name: "{{ webserver_package }}"
+    state: present
+
+- name: Deploy hardening config
+  ansible.builtin.template:
+    src: hardening.conf.j2
+    dest: /etc/nginx/conf.d/hardening.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart nginx
+
+- name: Deploy index page
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: /usr/share/nginx/html/index.html
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Enable and start web server
+  ansible.builtin.service:
+    name: "{{ webserver_service }}"
+    state: started
+    enabled: true
+
+- name: Confirm the server answers locally
+  ansible.builtin.uri:
+    url: http://localhost
+    status_code: 200
+  changed_when: false

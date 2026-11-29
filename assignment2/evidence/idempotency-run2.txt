@@ -1,0 +1,24 @@
+
+PLAY [Configure web servers] ***************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [i-0ae038f544fb598b3]
+
+TASK [webserver : Install web server] ******************************************
+ok: [i-0ae038f544fb598b3]
+
+TASK [webserver : Deploy hardening config] *************************************
+ok: [i-0ae038f544fb598b3]
+
+TASK [webserver : Deploy index page] *******************************************
+ok: [i-0ae038f544fb598b3]
+
+TASK [webserver : Enable and start web server] *********************************
+ok: [i-0ae038f544fb598b3]
+
+TASK [webserver : Confirm the server answers locally] **************************
+ok: [i-0ae038f544fb598b3]
+
+PLAY RECAP *********************************************************************
+i-0ae038f544fb598b3        : ok=6    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
