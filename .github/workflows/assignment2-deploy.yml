@@ -7,6 +7,10 @@ on:
     paths: ["assignment2/**"]
   workflow_dispatch:
 
+concurrency:
+  group: assignment2-deploy
+  cancel-in-progress: false
+
 permissions:
   contents: read
 

@@ -3,6 +3,10 @@
   ansible.builtin.dnf:
     name: "{{ webserver_package }}"
     state: present
+  register: webserver_install
+  until: webserver_install is succeeded
+  retries: 5
+  delay: 15
 
 - name: Deploy hardening config
   ansible.builtin.template:
