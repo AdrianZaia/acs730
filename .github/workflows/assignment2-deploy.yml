@@ -1,0 +1,68 @@
+name: assignment2-deploy
+on:
+  push:
+    branches: [main]
+    paths: ["assignment2/**"]
+  pull_request:
+    paths: ["assignment2/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: staging
+    env:
+      AWS_DEFAULT_REGION: us-east-1
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+          aws-region: us-east-1
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.10.3
+          terraform_wrapper: false
+
+      - name: Terraform apply
+        working-directory: assignment2/terraform
+        run: |
+          terraform init
+          terraform apply -auto-approve
+
+      - name: Install Ansible, boto3 and Session Manager plugin
+        run: |
+          pip install ansible boto3 botocore
+          ansible-galaxy collection install -r assignment2/ansible/requirements.yml
+          curl -s "https://s3.amazonaws.com/session-manager-downloads/plugin/latest/ubuntu_64bit/session-manager-plugin.deb" -o ssm.deb
+          sudo dpkg -i ssm.deb
+
+      - name: Wait for instance to register with SSM
+        working-directory: assignment2/terraform
+        run: |
+          ID=$(terraform output -raw instance_id)
+          for i in $(seq 1 60); do
+            S=$(aws ssm describe-instance-information \
+              --filters Key=InstanceIds,Values=$ID \
+              --query 'InstanceInformationList[0].PingStatus' --output text)
+            [ "$S" = "Online" ] && exit 0
+            sleep 5
+          done
+          echo "SSM never came online"; exit 1
+
+      - name: Ansible configure (over SSM)
+        working-directory: assignment2/ansible
+        run: |
+          ansible-inventory --graph
+          ansible-playbook site.yml
+
+      - name: Smoke test
+        working-directory: assignment2/terraform
+        run: curl -fsS --retry 10 --retry-delay 3 "http://$(terraform output -raw public_ip)"

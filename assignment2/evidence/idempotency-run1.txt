@@ -1,0 +1,27 @@
+
+PLAY [Configure web servers] ***************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [i-0ae038f544fb598b3]
+
+TASK [webserver : Install web server] ******************************************
+changed: [i-0ae038f544fb598b3]
+
+TASK [webserver : Deploy hardening config] *************************************
+changed: [i-0ae038f544fb598b3]
+
+TASK [webserver : Deploy index page] *******************************************
+changed: [i-0ae038f544fb598b3]
+
+TASK [webserver : Enable and start web server] *********************************
+changed: [i-0ae038f544fb598b3]
+
+TASK [webserver : Confirm the server answers locally] **************************
+ok: [i-0ae038f544fb598b3]
+
+RUNNING HANDLER [webserver : Restart nginx] ************************************
+changed: [i-0ae038f544fb598b3]
+
+PLAY RECAP *********************************************************************
+i-0ae038f544fb598b3        : ok=7    changed=5    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

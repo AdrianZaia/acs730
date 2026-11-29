@@ -1,0 +1,5 @@
+---
+webserver_package: nginx
+webserver_service: nginx
+site_title: "Assignment 2"
+site_message: "Configured by Ansible"
