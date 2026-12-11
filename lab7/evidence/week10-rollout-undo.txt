@@ -1,0 +1,18 @@
+=== history ===
+deployment.apps/acs730-lab4 
+REVISION  CHANGE-CAUSE
+2         <none>
+3         <none>
+5         <none>
+6         <none>
+7         <none>
+
+=== after undo ===
+NAME                          READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/acs730-lab4   2/2     2            2           15m
+
+NAME                               READY   STATUS        RESTARTS      AGE
+pod/acs730-lab4-5dcc4d6596-lrcl4   0/1     Terminating   5 (16s ago)   3m37s
+pod/acs730-lab4-79fdfc847b-29kzs   1/1     Running       0             5m50s
+pod/acs730-lab4-79fdfc847b-vvc86   1/1     Running       0             5m54s
+/healthz
