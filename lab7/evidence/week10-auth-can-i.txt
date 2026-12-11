@@ -1,0 +1,9 @@
+namespace/lab7 unchanged
+serviceaccount/lab7-deployer created
+role.rbac.authorization.k8s.io/lab7-deployer created
+rolebinding.rbac.authorization.k8s.io/lab7-deployer created
+can patch deployments: yes
+can delete deployments: no
+can get secrets: no
+can create namespaces: no
+can delete nodes: no
